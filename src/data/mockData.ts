@@ -1,0 +1,307 @@
+import type { Cliente, Contacto, Producto } from '@/types'
+
+// Mock de Clientes
+export const mockClientes: Cliente[] = [
+  {
+    id: '1',
+    codigo: 'CLI-001',
+    nombre: 'TechCorp S.A.',
+    descripcion: 'Empresa líder en soluciones tecnológicas empresariales',
+    direccion: 'Av. Corrientes 1234',
+    ciudad: 'Buenos Aires',
+    provincia: 'CABA',
+    codigoPostal: '1043',
+    pais: 'Argentina',
+    industria: 'Tecnología',
+    telefono: '+54 11 4567-8900',
+    email: 'contacto@techcorp.com',
+    sitioWeb: 'www.techcorp.com',
+    activo: true,
+    creadoPor: 'admin',
+    fechaCreacion: new Date('2023-01-15')
+  },
+  {
+    id: '2',
+    codigo: 'CLI-002',
+    nombre: 'Industrias Metalúrgicas del Sur',
+    descripcion: 'Fabricación y distribución de productos metalúrgicos',
+    direccion: 'Ruta 3 Km 456',
+    ciudad: 'Rosario',
+    provincia: 'Santa Fe',
+    codigoPostal: '2000',
+    pais: 'Argentina',
+    industria: 'Manufactura',
+    telefono: '+54 341 456-7890',
+    email: 'ventas@metalurgicasur.com',
+    sitioWeb: 'www.metalurgicasur.com',
+    activo: true,
+    creadoPor: 'admin',
+    fechaCreacion: new Date('2023-02-20')
+  },
+  {
+    id: '3',
+    codigo: 'CLI-003',
+    nombre: 'Farmacéutica HealthPlus',
+    descripcion: 'Desarrollo y comercialización de productos farmacéuticos',
+    direccion: 'Calle Salud 789',
+    ciudad: 'Córdoba',
+    provincia: 'Córdoba',
+    codigoPostal: '5000',
+    pais: 'Argentina',
+    industria: 'Salud',
+    telefono: '+54 351 789-0123',
+    email: 'info@healthplus.com',
+    sitioWeb: 'www.healthplus.com',
+    activo: true,
+    creadoPor: 'admin',
+    fechaCreacion: new Date('2023-03-10')
+  },
+  {
+    id: '4',
+    codigo: 'CLI-004',
+    nombre: 'Constructora Edificar',
+    descripcion: 'Construcción de obras civiles y edificios corporativos',
+    direccion: 'Av. Construcción 321',
+    ciudad: 'Mendoza',
+    provincia: 'Mendoza',
+    codigoPostal: '5500',
+    pais: 'Argentina',
+    industria: 'Construcción',
+    telefono: '+54 261 432-1098',
+    email: 'proyectos@edificar.com',
+    activo: true,
+    creadoPor: 'admin',
+    fechaCreacion: new Date('2023-04-05')
+  },
+  {
+    id: '5',
+    codigo: 'CLI-005',
+    nombre: 'Alimentos del Campo S.R.L.',
+    descripcion: 'Producción y distribución de alimentos orgánicos',
+    direccion: 'Camino Rural 567',
+    ciudad: 'La Plata',
+    provincia: 'Buenos Aires',
+    codigoPostal: '1900',
+    pais: 'Argentina',
+    industria: 'Alimentos',
+    telefono: '+54 221 567-8901',
+    email: 'ventas@alimentosdelcampo.com',
+    sitioWeb: 'www.alimentosdelcampo.com',
+    activo: false,
+    creadoPor: 'admin',
+    fechaCreacion: new Date('2023-05-12')
+  }
+]
+
+// Mock de Contactos
+export const mockContactos: Contacto[] = [
+  {
+    id: '1',
+    clienteId: '1',
+    nombre: 'María',
+    apellido: 'González',
+    cargo: 'Gerente de Compras',
+    email: 'maria.gonzalez@techcorp.com',
+    telefono: '+54 11 4567-8901',
+    celular: '+54 9 11 5678-9012',
+    departamento: 'Compras',
+    esContactoPrincipal: true,
+    activo: true,
+    creadoPor: 'admin',
+    fechaCreacion: new Date('2023-01-16')
+  },
+  {
+    id: '2',
+    clienteId: '1',
+    nombre: 'Carlos',
+    apellido: 'Rodríguez',
+    cargo: 'Director de Tecnología',
+    email: 'carlos.rodriguez@techcorp.com',
+    telefono: '+54 11 4567-8902',
+    celular: '+54 9 11 5678-9013',
+    departamento: 'TI',
+    esContactoPrincipal: false,
+    activo: true,
+    creadoPor: 'admin',
+    fechaCreacion: new Date('2023-01-16')
+  },
+  {
+    id: '3',
+    clienteId: '2',
+    nombre: 'Ana',
+    apellido: 'Martínez',
+    cargo: 'Jefa de Producción',
+    email: 'ana.martinez@metalurgicasur.com',
+    telefono: '+54 341 456-7891',
+    celular: '+54 9 341 567-8901',
+    departamento: 'Producción',
+    esContactoPrincipal: true,
+    activo: true,
+    creadoPor: 'admin',
+    fechaCreacion: new Date('2023-02-21')
+  },
+  {
+    id: '4',
+    clienteId: '3',
+    nombre: 'Pedro',
+    apellido: 'Fernández',
+    cargo: 'Director Comercial',
+    email: 'pedro.fernandez@healthplus.com',
+    telefono: '+54 351 789-0124',
+    celular: '+54 9 351 890-1234',
+    departamento: 'Ventas',
+    esContactoPrincipal: true,
+    activo: true,
+    creadoPor: 'admin',
+    fechaCreacion: new Date('2023-03-11')
+  },
+  {
+    id: '5',
+    clienteId: '4',
+    nombre: 'Laura',
+    apellido: 'Sánchez',
+    cargo: 'Gerente de Proyectos',
+    email: 'laura.sanchez@edificar.com',
+    telefono: '+54 261 432-1099',
+    celular: '+54 9 261 543-2109',
+    departamento: 'Proyectos',
+    esContactoPrincipal: true,
+    activo: true,
+    creadoPor: 'admin',
+    fechaCreacion: new Date('2023-04-06')
+  }
+]
+
+// Mock de Productos
+export const mockProductos: Producto[] = [
+  {
+    id: '1',
+    clienteId: '1',
+    codigo: 'PROD-001',
+    nombre: 'Sistema ERP Enterprise',
+    tipo: 'SUSCRIPCION',
+    descripcion: 'Solución completa de gestión empresarial',
+    familia: 'Software',
+    unidadMedida: 'Licencia/Mes',
+    precio: 50000,
+    moneda: 'ARS',
+    especificacionesTecnicas: {
+      usuarios: 'Ilimitados',
+      almacenamiento: '1TB',
+      soporte: '24/7',
+      integraciones: ['SAP', 'Salesforce', 'AWS']
+    },
+    activo: true,
+    creadoPor: 'admin',
+    fechaCreacion: new Date('2023-01-20')
+  },
+  {
+    id: '2',
+    clienteId: '1',
+    codigo: 'PROD-002',
+    nombre: 'Servicio de Consultoría IT',
+    tipo: 'SERVICIO',
+    descripcion: 'Consultoría especializada en transformación digital',
+    familia: 'Servicios',
+    unidadMedida: 'Hora',
+    precio: 8000,
+    moneda: 'ARS',
+    especificacionesTecnicas: {
+      especialidades: ['Cloud', 'DevOps', 'Ciberseguridad'],
+      certificaciones: 'AWS, Azure, GCP',
+      experiencia: '10+ años'
+    },
+    activo: true,
+    creadoPor: 'admin',
+    fechaCreacion: new Date('2023-01-20')
+  },
+  {
+    id: '3',
+    clienteId: '2',
+    codigo: 'PROD-003',
+    nombre: 'Chapa de Acero Inoxidable',
+    tipo: 'PRODUCTO',
+    descripcion: 'Chapa de acero inoxidable grado industrial',
+    familia: 'Metales',
+    unidadMedida: 'Kilogramo',
+    precio: 2500,
+    moneda: 'ARS',
+    stock: 5000,
+    peso: 1,
+    dimensiones: '1m x 2m x 2mm',
+    especificacionesTecnicas: {
+      grado: '304',
+      acabado: 'Pulido',
+      resistencia: '520 MPa',
+      dureza: '217 HB'
+    },
+    activo: true,
+    creadoPor: 'admin',
+    fechaCreacion: new Date('2023-02-25')
+  },
+  {
+    id: '4',
+    clienteId: '3',
+    nombre: 'Analgésico Premium 500mg',
+    tipo: 'PRODUCTO',
+    descripcion: 'Analgésico de última generación',
+    familia: 'Medicamentos',
+    unidadMedida: 'Caja',
+    precio: 1200,
+    moneda: 'ARS',
+    stock: 10000,
+    peso: 0.05,
+    dimensiones: '8cm x 4cm x 2cm',
+    especificacionesTecnicas: {
+      principioActivo: 'Ibuprofeno',
+      presentacion: '30 comprimidos',
+      vencimiento: '24 meses',
+      registro: 'ANMAT 12345'
+    },
+    activo: true,
+    creadoPor: 'admin',
+    fechaCreacion: new Date('2023-03-15')
+  },
+  {
+    id: '5',
+    clienteId: '4',
+    codigo: 'PROD-005',
+    nombre: 'Servicio de Construcción',
+    tipo: 'SERVICIO',
+    descripcion: 'Construcción de edificios corporativos llave en mano',
+    familia: 'Servicios',
+    unidadMedida: 'Metro cuadrado',
+    precio: 120000,
+    moneda: 'ARS',
+    especificacionesTecnicas: {
+      incluye: ['Diseño', 'Materiales', 'Mano de obra', 'Garantía'],
+      plazo: 'Según proyecto',
+      garantia: '5 años'
+    },
+    activo: true,
+    creadoPor: 'admin',
+    fechaCreacion: new Date('2023-04-10')
+  },
+  {
+    id: '6',
+    clienteId: '5',
+    codigo: 'PROD-006',
+    nombre: 'Verduras Orgánicas Mix',
+    tipo: 'PRODUCTO',
+    descripcion: 'Mix de verduras orgánicas de estación',
+    familia: 'Alimentos',
+    unidadMedida: 'Kilogramo',
+    precio: 800,
+    moneda: 'ARS',
+    stock: 500,
+    peso: 1,
+    especificacionesTecnicas: {
+      certificacion: 'Orgánico Argentino',
+      origen: 'La Plata',
+      variedades: ['Tomate', 'Lechuga', 'Zanahoria', 'Zapallo']
+    },
+    activo: true,
+    creadoPor: 'admin',
+    fechaCreacion: new Date('2023-05-15')
+  }
+]
